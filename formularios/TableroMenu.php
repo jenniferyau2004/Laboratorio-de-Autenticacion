@@ -6,9 +6,9 @@
 					<div class="b-service">
 						<div class="service-image m-programming">
 						</div>
-						<h3 class="centered">Etiqueta</h3>
+						<h3 class="centered">Base de datos</h3>
 						<p class="centered">
-                        <a href="#" class="dark-link">Etiqueta 1</a>
+                        <a href="privilegios.php" class="dark-link">Ver privilegios de usuarios MySQL</a>
 						</p>
 					</div>
 					<!-- End Icon Box -->

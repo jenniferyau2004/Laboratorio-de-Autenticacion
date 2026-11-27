@@ -19,7 +19,7 @@ $menu08=" id=\"current\"";
 
 <link rel="stylesheet" href="../Estilos/Techmania.css" type="text/css" />
 
-<link rel="shortcut icon"  href="iconos/gnome.ico">
+<link rel="shortcut icon"  href="../iconos/gnome.ico">
 
     <!--Este es el CSS Del Calendario--> 
 
@@ -52,17 +52,18 @@ $menu08=" id=\"current\"";
 
 <!-- wrap starts here -->	
 <div id="wrap">
-<?php include("../comunes/cabecera4.php"); ?>
+<?php include("../comunes/Cabecera4.php"); ?>
   <!-- content-wrap starts here -->
 <div id="content-wrap">
 	<div id="main"> 	
 	
-				<h1>USUARIO:  <?PHP echo strtoupper($Usuario)?></h1>
+				<h1>USUARIO:  <?PHP echo htmlspecialchars(strtoupper($Usuario), ENT_QUOTES, 'UTF-8')?></h1>
+                <p class="alert">&#128737; Sesi&oacute;n verificada con Google Authenticator (2FA)</p>
                 <!--<p class="alert">Entidad P&uacute;blica</p>-->
              
                 <?PHP if (isset($_GET['id_mess'])){ ?><p><code>
                 <?php  $idMensaje = $_GET['id_mess']; ?>
-				<font color="#FF0000"><?php echo Mensajes($idMensaje); ?></font> 
+				<font color="#FF0000"><?php echo htmlspecialchars($idMensaje, ENT_QUOTES, 'UTF-8'); ?></font> 
                 </code></p>	<?php } ?>
 				      
                
@@ -106,7 +107,7 @@ $menu08=" id=\"current\"";
 				if (isset($_GET['id_mess'])){  $idMensaje = $_GET['id_mess']; ?>
 
               		
-				<font color="#FF0000"><?php echo Mensajes($idMensaje); ?></font> <?php } else { ?> 
+				<font color="#FF0000"><?php echo htmlspecialchars($idMensaje, ENT_QUOTES, 'UTF-8'); ?></font> <?php } else { ?> 
                 <?php echo "El d&iacute;a de hoy es ".$dia." de ".$arrayMes1[$mes]." de ".$AnioActual.".<br>"; ?>
 				<?php } ?>
                 </code></p>	              

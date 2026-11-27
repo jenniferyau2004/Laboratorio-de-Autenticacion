@@ -1,11 +1,13 @@
 <?PHP
+require_once __DIR__ . "/HashPassword.php";
+
 final class ValidacionLogin{ 
     
 	Private $id;
 	Private $usuario;
 	Private $contrasena; 
 	Private $hastGenerado;
-	Private $loginExitoso;
+	Private $loginExitoso = 0; // 0 = fallido, 1 = exitoso
 	Private $ip;
 	Private $pdo;
 	
@@ -16,7 +18,8 @@ final class ValidacionLogin{
 		//$nombreLimpio = SanitizarEntrada::limpiarCadena($nombre); 
 
 		$this->usuario  = SanitizarEntrada::limpiarCadena($usuario); 
-		$this->contrasena  = SanitizarEntrada::limpiarCadena($contrasena); 
+		// La contraseña no se sanitiza (se compara contra el hash); solo se usa tal cual
+		$this->contrasena  = (string)$contrasena; 
 		$this->ip  = $ipRemoto;
 
 		$this->pdo = $pdo;
@@ -27,16 +30,9 @@ final class ValidacionLogin{
  	// Simulación de autenticación (puedes reemplazar con base de datos)
 
 	 Private function generarHash(){
-
-			$options = [
-				// Increase the bcrypt cost from 12 to 13.
-				'cost' => 13,
-			];
-		
-			
-			//$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-			$this->hastGenerado =  password_hash($this->contrasena, PASSWORD_BCRYPT, $options);
-			
+			// Generación del hash mediante la interfaz IHash
+			$hash = new HashPassword(13);
+			$this->hastGenerado = $hash->generarHash($this->contrasena);
 	}// no quisiera que se generará el password en otra parte
 
 	public function logger(){
@@ -45,6 +41,7 @@ final class ValidacionLogin{
 
 		if ($usuariologueado) {
 				$this->id =  $usuariologueado->id;
+				$this->usuario = $usuariologueado->Usuario; // nombre de usuario real (aunque entre con el correo)
 				$this->hastGenerado =  $usuariologueado->HashMagic;
 				return true;
 
@@ -56,12 +53,14 @@ final class ValidacionLogin{
 	
  	public function autenticar(){
 		
-			if (password_verify($this->contrasena, $this->hastGenerado)) {
-				echo 'Password is valid!';
+			// Se valida con la clase HashPassword (implementa la interfaz IHash)
+			$hash = new HashPassword();
+			if ($hash->validarHash($this->contrasena, (string)$this->hastGenerado)) {
+				// Password valido (sin echo para no ensuciar la salida)
 				$this->loginExitoso  = 1;
 					
 			} else {
-				echo 'Invalid password.';
+				// Password invalido
 				$this->loginExitoso  = 0;
 			}
 
@@ -72,11 +71,18 @@ final class ValidacionLogin{
 		return $this->loginExitoso;
 	}
 	
-
+	
 	public function getUsuario(){
-		return $this->usuario;
-
+    return $this->usuario;
+	
 	}
+	
+	// Nueva función para obtener el ID
+	 
+	public function getId(){
+    return $this->id;
+	}
+
 	
 	public function getContrasena(){
 		return $this->contrasena;
@@ -109,7 +115,7 @@ final class ValidacionLogin{
 			$data = array(
 			"Usuario" => "$this->usuario",
 			"ipRemoto" => "$this->ip",
-			"deteccion_anomalia" => $this->loginExitoso
+			"deteccion_anomalia" => (int)$this->loginExitoso
 			);
 			$this->pdo->insertSeguro("intentos_login",$data);
 	} 

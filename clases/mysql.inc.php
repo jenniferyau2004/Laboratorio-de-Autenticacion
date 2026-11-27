@@ -13,9 +13,9 @@ class mod_db
 		
 		##### Setting SQL Vars #####
 		$sql_host = "localhost";
-		$sql_name = "company_info";
-		$sql_user = "root";	
-		$sql_pass = "demo";
+		$sql_name = "parcial_2fa";
+		$sql_user = "usuario_2fa";	
+		$sql_pass = "123456";
 
 		$dsn = "mysql:host=$sql_host;dbname=$sql_name;charset=utf8";
 		try {
@@ -25,8 +25,8 @@ class mod_db
 				echo "Conexión exitosa a la base de datos<br>";
 			}
 		} catch (PDOException $e) {
-			echo "Error de conexión: " . $e->getMessage();
-			exit;
+			error_log($e->getMessage()); // el detalle va al log, no a la pantalla
+			exit("Error al conectar con la base de datos.");
 		}
 	}
 
@@ -101,9 +101,11 @@ public function insertSeguro($tb_name, $data)
 	 // Preparar la consulta
 
 		 try {
-		 $sql = "SELECT * FROM usuarios WHERE Usuario = :User";
+		 // Se puede iniciar sesión con el usuario o con el correo
+		 $sql = "SELECT * FROM usuarios_1 WHERE Usuario = :User OR correo = :Correo LIMIT 1";
 		 $stmt = $this->conexion->prepare($sql);
 		 $stmt->bindParam(':User', $Usuario, PDO::PARAM_STR);
+		 $stmt->bindParam(':Correo', $Usuario, PDO::PARAM_STR);
 
 		 // Ejecutar la consulta
 		 $stmt->execute();
@@ -138,8 +140,9 @@ public function insertSeguro($tb_name, $data)
 
 	public function insert_id()
 	{
-		return $this->db->lastInsertId(); // Retorna el último ID insertado
+    return $this->conexion->lastInsertId();
 	}
+
 
 	public function page_cut($string, $nowpage = 0)
 	{
@@ -172,8 +175,9 @@ public function insertSeguro($tb_name, $data)
 			if ($astriction) {
 				$sql .= " WHERE $astriction"; // Agrega la restricción si existe
 			}
-			$stmt = $this->db->prepare($sql); // Prepara la consulta
-			$stmt->execute(); // Ejecuta la consulta
+			$stmt = $this->conexion->prepare($sql);
+			$stmt->execute();
+
 			if ($this->debug) {
 				echo "Query ejecutada: $sql<br>";
 			}

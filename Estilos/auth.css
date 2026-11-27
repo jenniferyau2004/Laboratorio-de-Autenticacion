@@ -1,0 +1,97 @@
+/* Estilos de las pantallas de autenticación: login, registro, QR y verificación 2FA */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: linear-gradient(135deg, #07577a 0%, #0b3954 55%, #08263a 100%);
+}
+
+.caja {
+    width: 100%;
+    max-width: 430px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px 30px 26px;
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, .45);
+}
+.caja.ancha { max-width: 560px; }
+
+.logo { text-align: center; font-size: 40px; margin-bottom: 4px; }
+h1 { margin: 0 0 4px; font-size: 1.45rem; text-align: center; color: #07577a; }
+.sub { margin: 0 0 22px; text-align: center; font-size: .9rem; color: #6b7280; }
+
+label { display: block; font-weight: 600; font-size: .85rem; margin: 14px 0 5px; }
+
+input[type=text], input[type=email], input[type=password], select {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: .95rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: #07577a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(7, 87, 122, .18);
+}
+input.codigo { font-size: 1.6rem; letter-spacing: .45em; text-align: center; font-weight: 600; }
+
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .fila { grid-template-columns: 1fr; } }
+
+.radios { display: flex; gap: 18px; margin-top: 4px; }
+.radios label { display: flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; cursor: pointer; }
+
+.btn {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #07577a;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s;
+}
+.btn:hover { background: #0a6d98; }
+.btn.secundario { background: #fff; color: #07577a; border: 1.5px solid #07577a; margin-top: 10px; }
+.btn.secundario:hover { background: #eef6fa; }
+
+.alerta { padding: 11px 13px; border-radius: 8px; font-size: .9rem; margin-bottom: 14px; }
+.alerta.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.alerta.ok    { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.alerta.info  { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.alerta ul { margin: 6px 0 0 18px; padding: 0; }
+
+.enlaces { text-align: center; margin-top: 18px; font-size: .88rem; }
+.enlaces a { color: #07577a; font-weight: 600; }
+
+.qr { text-align: center; margin: 10px 0; }
+.qr img { border: 8px solid #f3f4f6; border-radius: 10px; width: 220px; height: 220px; }
+.pasos { font-size: .88rem; color: #374151; padding-left: 20px; margin: 0 0 6px; }
+.pasos li { margin-bottom: 5px; }
+.clave-manual { font-family: Consolas, monospace; background: #f3f4f6; padding: 8px; border-radius: 6px; text-align: center; word-break: break-all; font-size: .9rem; }
+
+.pie { text-align: center; font-size: .75rem; color: #9ca3af; margin-top: 20px; }
+
+/* Mensajes por campo (validación frontend/servidor) */
+.msg { display: block; min-height: 1em; font-size: .78rem; margin-top: 4px; }
+.msg.error { color: #b91c1c; }
+.msg.ok { color: #047857; }
+input.invalido { border-color: #dc2626; background: #fef2f2; }
+input.valido { border-color: #10b981; }
